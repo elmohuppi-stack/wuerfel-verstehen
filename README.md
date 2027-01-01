@@ -39,4 +39,4 @@ npm run build
 
 ## Betrieb
 
-Live unter <https://games.elmarhepp.de/games/wuerfel-verstehen/>. Jeder Push auf `main` rollt automatisch aus; Tests laufen dabei nicht, also vorher `npm test`.
+Live unter <https://rubik.elmarhepp.de/>. Jeder Push auf `main` rollt automatisch aus; Tests laufen dabei nicht, also vorher `npm test`.
