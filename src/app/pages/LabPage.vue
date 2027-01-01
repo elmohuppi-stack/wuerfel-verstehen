@@ -16,6 +16,7 @@ import {
   type CubeSize,
 } from '../../engine'
 import CubeStage from '../components/CubeStage.vue'
+import Explainer from '../components/Explainer.vue'
 import MovePad from '../components/MovePad.vue'
 import SizePicker from '../components/SizePicker.vue'
 import { KIND_NAMES, describeCounts, describePosition } from '../describe'
@@ -55,6 +56,22 @@ function mix() {
 
 <template>
   <div class="columns">
+    <Explainer id="labor" title="Was mache ich hier?">
+      <p>
+        Das Labor ist dein freier Übungswürfel. Es gibt keine Aufgabe und nichts kann kaputtgehen. Du drehst mit den
+        Knöpfen unter dem Würfel, mit den Tasten R L U D F B oder indem du eine Zugfolge eintippst.
+      </p>
+      <p><strong>Dafür ist es gut:</strong></p>
+      <ol>
+        <li><strong>Einen Zug ausprobieren:</strong> Stelle „Hervorheben“ auf „seit dem Start verändert“ und drehe.</li>
+        <li><strong>Ein Teil verfolgen:</strong> Klicke es an und drehe weiter.</li>
+        <li>
+          <strong>Das Lösen üben:</strong> „Verwürfeln“, dann den Schritten unter
+          <RouterLink to="/loesen">Lösen</RouterLink> folgen. Werkzeuge kannst du so eintippen, wie sie dort stehen,
+          auch mit Vorbereitung wie [L': [R U R', D]].
+        </li>
+      </ol>
+    </Explainer>
     <section class="card side">
       <h1>Würfellabor</h1>
       <SizePicker v-model="size" />

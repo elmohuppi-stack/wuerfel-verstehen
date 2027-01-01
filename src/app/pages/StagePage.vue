@@ -18,7 +18,7 @@ const task = computed(() => stage.value?.tasks[index.value])
 </script>
 
 <template>
-  <div v-if="!stage" class="card">Diese Stufe gibt es nicht. <RouterLink to="/">Zum Lernpfad</RouterLink></div>
+  <div v-if="!stage" class="card">Diese Stufe gibt es nicht. <RouterLink to="/lernpfad">Zum Lernpfad</RouterLink></div>
   <div v-else class="stack">
     <div>
       <p class="muted">Stufe {{ stage.id }} von {{ STAGES.length }}</p>

@@ -16,6 +16,7 @@ import {
   type Piece,
 } from '../../engine'
 import CubeStage from '../components/CubeStage.vue'
+import Explainer from '../components/Explainer.vue'
 import Playback from '../components/Playback.vue'
 import SizePicker from '../components/SizePicker.vue'
 import { describeCounts, describePosition } from '../describe'
@@ -113,6 +114,24 @@ function setSize(next: CubeSize) {
 
 <template>
   <div class="columns">
+    <Explainer id="werkbank" title="Was mache ich hier?">
+      <p>
+        Die Werkbank ist die Werkstatt für <strong>Werkzeuge</strong>: kurze Zugfolgen, die nur wenige Teile bewegen.
+        Genau solche Folgen brauchst du beim <RouterLink to="/loesen">Lösen</RouterLink>. Hier siehst du, warum sie
+        wirken, und kannst eigene erfinden. Zum Lösen selbst musst du nichts davon tun.
+      </p>
+      <p><strong>Probiere es so:</strong></p>
+      <ol>
+        <li>Wähle „3 Ecken“. Drücke „Anfang“, dann „Abspielen“.</li>
+        <li>Am Ende sind nur die hell gezeigten Teile verändert, alles Dunkle ist wie vorher.</li>
+        <li>Klicke ein helles Teil an und lies rechts, welchen Weg es nimmt.</li>
+        <li>Ändere B von D in D' oder D2, drücke die Eingabetaste und vergleiche.</li>
+      </ol>
+      <p>
+        <strong>Die Regel dahinter:</strong> Gerechnet wird A B A' B' (erst A, dann B, dann beides zurück). Wenn A in
+        der Schicht, die B dreht, genau ein Teil austauscht, bewegen sich am Ende genau drei Teile.
+      </p>
+    </Explainer>
     <section class="card side">
       <h1>Kommutator-Werkbank</h1>
       <SizePicker :model-value="size" @update:model-value="setSize" />

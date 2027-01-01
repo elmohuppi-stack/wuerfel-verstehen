@@ -83,58 +83,60 @@ onUnmounted(() => window.clearTimeout(timer))
 
 <template>
   <div class="columns">
-    <section class="card rules">
-      <h1>Notation</h1>
-      <p>
-        <strong>Die Logik ist immer gleich:</strong> Jeder Buchstabe dreht seine eigene Seite um 90 Grad im
-        Uhrzeigersinn, aber nur, wenn du genau frontal auf diese eine Seite schaust.
-      </p>
-      <p>
-        Weil die rechte Seite (R) und die linke Seite (L) sich gegenüberliegen, zeigen ihre „Uhren“ in
-        entgegengesetzte Richtungen. Deshalb wirkt es von vorne betrachtet so, als würden R und L gegeneinander
-        laufen. Dasselbe gilt für U und D sowie für F und B.
-      </p>
-      <div class="rule-grid">
-        <div>
-          <h2>Die sechs Seiten</h2>
-          <dl>
-            <dt>R</dt><dd>rechts (right)</dd>
-            <dt>L</dt><dd>links (left)</dd>
-            <dt>U</dt><dd>oben (up)</dd>
-            <dt>D</dt><dd>unten (down)</dd>
-            <dt>F</dt><dd>vorne (front)</dd>
-            <dt>B</dt><dd>hinten (back)</dd>
-          </dl>
-        </div>
-        <div>
-          <h2>Zusätze</h2>
-          <dl>
-            <dt>R</dt><dd>Vierteldrehung im Uhrzeigersinn</dd>
-            <dt>R'</dt><dd>Vierteldrehung gegen den Uhrzeigersinn</dd>
-            <dt>R2</dt><dd>halbe Drehung</dd>
-          </dl>
-        </div>
-        <div>
-          <h2>Innere Schichten und ganzer Würfel</h2>
-          <dl>
-            <dt>M E S</dt><dd>mittlere Schicht (3×3, 5×5), Richtung wie L, D, F</dd>
-            <dt>2R</dt><dd>nur die zweite Schicht von rechts (4×4, 5×5)</dd>
-            <dt>Rw</dt><dd>zwei rechte Schichten zusammen</dd>
-            <dt>x y z</dt><dd>ganzer Würfel, Richtung wie R, U, F</dd>
-          </dl>
-        </div>
-        <div>
-          <h2>Klammern</h2>
-          <dl>
-            <dt>[A: B]</dt><dd>Konjugation: A B A'</dd>
-            <dt>[A, B]</dt><dd>Kommutator: A B A' B'</dd>
-          </dl>
-          <p class="muted">A' heißt: die ganze Folge A rückwärts.</p>
+    <details class="card rules">
+      <summary><h1>Notation</h1><span class="toggle" /></summary>
+      <div class="stack">
+        <p>
+          <strong>Die Logik ist immer gleich:</strong> Jeder Buchstabe dreht seine eigene Seite um 90 Grad im
+          Uhrzeigersinn, aber nur, wenn du genau frontal auf diese eine Seite schaust.
+        </p>
+        <p>
+          Weil die rechte Seite (R) und die linke Seite (L) sich gegenüberliegen, zeigen ihre „Uhren“ in
+          entgegengesetzte Richtungen. Deshalb wirkt es von vorne betrachtet so, als würden R und L gegeneinander
+          laufen. Dasselbe gilt für U und D sowie für F und B.
+        </p>
+        <div class="rule-grid">
+          <div>
+            <h2>Die sechs Seiten</h2>
+            <dl>
+              <dt>R</dt><dd>rechts (right)</dd>
+              <dt>L</dt><dd>links (left)</dd>
+              <dt>U</dt><dd>oben (up)</dd>
+              <dt>D</dt><dd>unten (down)</dd>
+              <dt>F</dt><dd>vorne (front)</dd>
+              <dt>B</dt><dd>hinten (back)</dd>
+            </dl>
+          </div>
+          <div>
+            <h2>Zusätze</h2>
+            <dl>
+              <dt>R</dt><dd>Vierteldrehung im Uhrzeigersinn</dd>
+              <dt>R'</dt><dd>Vierteldrehung gegen den Uhrzeigersinn</dd>
+              <dt>R2</dt><dd>halbe Drehung</dd>
+            </dl>
+          </div>
+          <div>
+            <h2>Innere Schichten und ganzer Würfel</h2>
+            <dl>
+              <dt>M E S</dt><dd>mittlere Schicht (3×3, 5×5), Richtung wie L, D, F</dd>
+              <dt>2R</dt><dd>nur die zweite Schicht von rechts (4×4, 5×5)</dd>
+              <dt>Rw</dt><dd>zwei rechte Schichten zusammen</dd>
+              <dt>x y z</dt><dd>ganzer Würfel, Richtung wie R, U, F</dd>
+            </dl>
+          </div>
+          <div>
+            <h2>Klammern</h2>
+            <dl>
+              <dt>[A: B]</dt><dd>Konjugation: A B A'</dd>
+              <dt>[A, B]</dt><dd>Kommutator: A B A' B'</dd>
+            </dl>
+            <p class="muted">A' heißt: die ganze Folge A rückwärts.</p>
+          </div>
         </div>
       </div>
-    </section>
+    </details>
 
-    <section class="card side">
+    <section class="card side trainer">
       <h2>Notations-Trainer</h2>
       <div class="row">
         <button type="button" :class="{ active: !quiz }" @click="quiz = false">Ansehen</button>
@@ -154,7 +156,7 @@ onUnmounted(() => window.clearTimeout(timer))
         </button>
       </div>
     </section>
-    <section class="card main">
+    <section class="card main trainer-stage">
       <CubeStage :cube="cube" :move="move" :net="false" />
       <p class="muted center">Haltung: Grün zeigt nach vorne, Weiß nach oben.</p>
       <div :class="['feedback', 'center', { ok: guess !== null && right, bad: guess !== null && !right }]" aria-live="polite">

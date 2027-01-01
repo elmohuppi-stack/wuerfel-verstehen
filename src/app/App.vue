@@ -3,6 +3,8 @@ import { setTheme, theme, type Theme } from './theme'
 
 const links = [
   ['/', 'Start'],
+  ['/loesen', 'Lösen'],
+  ['/lernpfad', 'Lernpfad'],
   ['/notation', 'Notation'],
   ['/werkbank', 'Werkbank'],
   ['/labor', 'Labor'],

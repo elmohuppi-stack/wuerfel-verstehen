@@ -85,6 +85,24 @@ input.grow { width: auto; }
 .rule-grid dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 8px 0; }
 .rule-grid dt { font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-weight: 700; white-space: nowrap; }
 .rule-grid dd { margin: 0; }
+.card.rules { display: block; padding-top: 10px; padding-bottom: 10px; }
+.rules summary { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; min-height: 40px; cursor: pointer; }
+.rules summary h1 { font-size: 20px; }
+.rules summary .toggle { color: var(--link); font-weight: 600; }
+.rules .toggle::after { content: 'Erklärung anzeigen ▾'; }
+.rules[open] .toggle::after { content: 'Erklärung ausblenden ▴'; }
+.rules[open] > .stack { padding: 10px 0; }
+.trainer .movepad-keys { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.trainer-stage .stage-3d { height: clamp(240px, 42vh, 380px); }
+.compact .path { gap: 8px; }
+.compact .stage-link { padding: 6px 20px; }
+.card.rules p + p, .rules ol { margin-top: 8px; }
+.rules ol { margin-bottom: 0; }
+.steps { flex: 1 1 100%; }
+.card.guide { flex: 1 1 420px; min-width: 0; }
+.guide ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.guide ~ .card.main { flex: 1 1 420px; }
+.guide ~ .card.main .stage-3d { height: clamp(220px, 36vh, 360px); }
 .badge { padding: 3px 12px; border-radius: 99px; background: var(--ground); font-size: 13px; font-weight: 600; white-space: nowrap; }
 .badge.done { background: var(--ok-bg); color: var(--ok-ink); } .badge.current { background: var(--accent); color: #fff; }
 @media (max-width: 560px) {
@@ -92,7 +110,7 @@ input.grow { width: auto; }
   .card { padding: 14px; }
   .card.side, .card.main, .card.text { flex-basis: 100%; max-width: 100%; }
   .stage-3d { height: 300px; }
-  .movepad .movepad-keys { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .movepad .movepad-keys, .trainer .movepad-keys { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 560px) { .top nav a { padding: 8px 9px; font-size: 14px; } }
 .bottom { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; padding: 20px; font-size: 13px; }
