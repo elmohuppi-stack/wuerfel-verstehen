@@ -1,5 +1,5 @@
 import { createApp } from 'vue'
-import { createRouter, createWebHashHistory } from 'vue-router'
+import { createRouter, createWebHistory } from 'vue-router'
 import App from './App.vue'
 import HomePage from './pages/HomePage.vue'
 import LabPage from './pages/LabPage.vue'
@@ -10,8 +10,11 @@ import StagePage from './pages/StagePage.vue'
 import WorkbenchPage from './pages/WorkbenchPage.vue'
 import './style.css'
 
+// Alte Lesezeichen mit „#/…“ auf die neue Adresse umschreiben, bevor der Router startet.
+if (location.hash.startsWith('#/')) history.replaceState(null, '', location.hash.slice(1))
+
 const router = createRouter({
-  history: createWebHashHistory(),
+  history: createWebHistory(),
   routes: [
     { path: '/', component: HomePage },
     { path: '/loesen', component: SolvePage },
