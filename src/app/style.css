@@ -174,8 +174,10 @@ svg.hero-cube { width: auto; }
 .before-after figure { flex: 1; max-width: 200px; margin: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
 .before-after figcaption { display: flex; flex-direction: column; }
 .before-after .mini-cube { width: 96px; height: 96px; }
-.find, .chain-example { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
-.chain-example li > span { margin-right: 6px; }
+.find { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+.chain-example { border-collapse: collapse; text-align: left; }
+.chain-example th, .chain-example td { padding: 6px 12px 6px 0; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.chain-example th { font-size: 14px; color: var(--muted); }
 .dots { display: inline-flex; gap: 3px; vertical-align: middle; }
 .dots i { width: 18px; height: 18px; border-radius: 5px; border: 1px solid var(--control-line); }
 .pieces { display: grid; grid-template-columns: repeat(5, 20px); grid-auto-rows: 20px; gap: 3px; padding: 4px; background: #15161a; border-radius: 8px; }

@@ -109,6 +109,12 @@ const HOLD = [
             </p>
           </div>
 
+          <p v-if="step.id === 'parity'">
+            Stell dir 8 Leute auf 8 Stühlen vor, die meisten sitzen falsch. Die Leute sind die <strong>Eckteile</strong>
+            (je drei Farben), die Stühle sind die <strong>Ecken des Würfels</strong>. Die Mittelfelder zeigen, welche
+            Farbe jede Seite bekommt. Ein Teil gehört dorthin, wo sich seine drei Farben treffen.
+          </p>
+
           <template v-if="step.find">
             <h2>Welche drei Teile?</h2>
             <ul class="find">
@@ -144,14 +150,22 @@ const HOLD = [
 
           <template v-if="step.id === 'parity'">
             <h2>Beispiel für eine Kette</h2>
-            <ul class="chain-example">
-              <li v-for="row in CHAIN_EXAMPLE" :key="row.place">
-                <span>Platz <strong>{{ PLACE_NAMES[row.place] }}</strong>: dort liegt</span>
-                <span class="dots"><i v-for="c in colors(row.holds)" :key="c" :style="{ background: c }" /></span>
-                <span>die gehört nach <strong>{{ PLACE_NAMES[row.holds] }}</strong></span>
-              </li>
-            </ul>
-            <p>Damit bist du wieder am Anfang: Die Kette hat 3 Ecken und zählt 2.</p>
+            <table class="chain-example">
+              <thead>
+                <tr><th>Du schaust auf</th><th>Dort sitzt</th><th>Das Teil gehört nach</th></tr>
+              </thead>
+              <tbody>
+                <tr v-for="row in CHAIN_EXAMPLE" :key="row.place">
+                  <td>{{ PLACE_NAMES[row.place] }}</td>
+                  <td><span class="dots"><i v-for="c in colors(row.holds)" :key="c" :style="{ background: c }" /></span></td>
+                  <td>{{ PLACE_NAMES[row.holds] }}</td>
+                </tr>
+              </tbody>
+            </table>
+            <p>
+              Die letzte Zeile führt zurück zum Start (oben vorne rechts): Die Kette ist zu. Sie hat 3 Ecken und zählt 2.
+              Ob ein Teil verdreht sitzt, ist hier egal, nur seine drei Farben zählen.
+            </p>
           </template>
 
           <div class="row">
