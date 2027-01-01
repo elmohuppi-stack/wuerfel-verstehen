@@ -73,6 +73,18 @@ input.grow { width: auto; }
 .stage-link { display: flex; gap: 16px; align-items: center; padding: 14px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; color: var(--ink); text-decoration: none; }
 .stage-link.current { border: 2px solid var(--accent); }
 .number { font-size: 22px; font-weight: 700; width: 28px; }
+.home { gap: 20px; }
+.intro p { max-width: 72ch; }
+.places { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.place { display: flex; flex-direction: column; gap: 6px; padding: 16px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; color: var(--ink); text-decoration: none; }
+.place:hover, .stage-link:hover { border-color: var(--ink); }
+.path h2 { margin-bottom: 4px; }
+.card.rules { flex: 1 1 100%; }
+.card.rules p { max-width: 80ch; }
+.rule-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+.rule-grid dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 8px 0; }
+.rule-grid dt { font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-weight: 700; white-space: nowrap; }
+.rule-grid dd { margin: 0; }
 .badge { padding: 3px 12px; border-radius: 99px; background: var(--ground); font-size: 13px; font-weight: 600; white-space: nowrap; }
 .badge.done { background: var(--ok-bg); color: var(--ok-ink); } .badge.current { background: var(--accent); color: #fff; }
 @media (max-width: 560px) {

@@ -2,7 +2,7 @@
 import { setTheme, theme, type Theme } from './theme'
 
 const links = [
-  ['/', 'Lernpfad'],
+  ['/', 'Start'],
   ['/notation', 'Notation'],
   ['/werkbank', 'Werkbank'],
   ['/labor', 'Labor'],
