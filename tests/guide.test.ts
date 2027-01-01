@@ -1,7 +1,7 @@
 /** Rechnet den Lösungsweg nach: Wer den Rezepten folgt, löst 2×2 und 3×3. */
 import { describe, expect, it } from 'vitest'
 import {
-  apply, colorAt, geometry, invertMoves, isSolved, locatePiece, parseMoves, solvedCube,
+  apply, changedPieces, colorAt, geometry, invertMoves, isSolved, locatePiece, parseMoves, solvedCube,
   type Cube, type CubeSize, type Face, type Move, type Piece,
 } from '../src/engine'
 import { pieceAt } from '../src/app/lessons/check'
@@ -108,6 +108,23 @@ describe('Lösungsweg', () => {
       const start = apply(solvedCube(example.size), invertMoves(parseMoves(example.size, example.moves)))
       expect(isSolved(start)).toBe(false)
       expect(isSolved(apply(start, example.moves))).toBe(true)
+    }
+  })
+  it('hat Werkzeuge, die genau ihre Plätze verändern', () => {
+    for (const tool of Object.values(TOOLS)) {
+      const changed = changedPieces(apply(solvedCube(3), tool.moves)).map((p) => p.id)
+      expect(changed.sort()).toEqual(tool.places.map((p) => pieceAt(3, p).id).sort())
+    }
+  })
+
+  it('holt in den Beispielen das Teil von dort, wo der Text es nennt', () => {
+    const from: Record<string, string> = { corners: 'DBL', twists: 'DFL', edges: 'DR', flips: 'DF' }
+    for (const step of STEPS) {
+      const source = from[step.id]
+      if (!source) continue
+      const start = apply(solvedCube(3), invertMoves(parseMoves(3, step.example!.moves)))
+      const wrong = changedPieces(start).map((p) => p.id)
+      expect(wrong).toContain(pieceAt(3, source).id)
     }
   })
 })

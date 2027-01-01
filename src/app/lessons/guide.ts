@@ -19,14 +19,19 @@ export const TOOLS = {
 export interface Step {
   id: string
   title: string
-  /** Ein Satz: Was ist danach erreicht? */
+  /** Was ist das Ziel dieser Etappe? */
   goal: string
+  /** Je ein Satz zum Würfelbild davor und danach. */
+  before?: string
+  after?: string
   /** Wie weit der Würfel danach ist, für das kleine Würfelbild (siehe MiniCube). */
   picture: 0 | 1 | 2 | 3 | 4
   /** Kurze Handgriffe. `at` ist die Nummer im Diagramm, `faces` sind die dabei erlaubten Seiten. */
   recipe: { text: string; at?: 1 | 2 | 3; faces?: Face[] }[]
-  /** Bild, wie man die betroffenen Teile findet. */
-  chain?: string[]
+  /** Was das Werkzeug am Würfel bewirkt. */
+  effect?: string
+  /** Wie man die betroffenen Teile aussucht. */
+  find?: string[]
   tip?: string
   tools: { name?: string; moves: string; places?: string[] }[]
   example?: { size: CubeSize; moves: string; caption: string; solves: boolean }
@@ -35,6 +40,7 @@ export interface Step {
 
 export const PLACE_NAMES: Record<string, string> = {
   UFR: 'oben vorne rechts',
+  UBL: 'oben hinten links',
   UBR: 'oben hinten rechts',
   DFR: 'unten vorne rechts',
   DFL: 'unten vorne links',
@@ -44,81 +50,115 @@ export const PLACE_NAMES: Record<string, string> = {
   FR: 'vorne rechts',
 }
 
+/**
+ * Beispielkette für den Vorab-Check. Plätze und Teile sind nach ihren Seiten benannt:
+ * Auf dem Platz `place` liegt die Ecke, die nach `holds` gehört.
+ */
+export const CHAIN_EXAMPLE: { place: string; holds: string }[] = [
+  { place: 'UFR', holds: 'UBL' },
+  { place: 'UBL', holds: 'DFR' },
+  { place: 'DFR', holds: 'UFR' },
+]
+
 export const STEPS: Step[] = [
   {
     id: 'parity',
-    title: 'Gerade machen',
-    goal: 'Einmal prüfen, dann geht später alles auf.',
+    title: 'Vorab-Check',
+    goal: 'Prüfen, ob am Ende alles aufgehen kann. Sonst bleiben zwei Teile vertauscht.',
     picture: 0,
-    chain: ['Ecke A', 'Platz von A', 'Platz von B'],
+    before: 'Verwürfelt.',
+    after: 'Sieht noch genauso wild aus, geht aber sicher auf.',
     recipe: [
-      { text: 'Folge einer Ecke zu ihrem Platz, bis die Kette sich schließt.' },
-      { text: 'Jede Kette zählt eins weniger als ihre Länge.' },
-      { text: 'Summe aller Ketten ungerade? Einmal:', faces: ['U'] },
+      { text: 'Nimm eine Ecke und schau, wohin sie nach ihren Farben gehört.' },
+      { text: 'Schau, welche Ecke dort liegt und wohin die gehört. Weiter, bis du wieder am Anfang bist: Das ist eine Kette.' },
+      { text: 'Eine Kette aus 3 Ecken zählt 2, aus 2 Ecken zählt 1. Eine richtige Ecke zählt 0.' },
+      { text: 'Mach das, bis alle 8 Ecken dran waren, und zähl zusammen.' },
+      { text: 'Summe gerade: nichts tun. Summe ungerade: einmal oben drehen.', faces: ['U'] },
     ],
     tools: [],
     stage: 7,
   },
   {
     id: 'corners',
-    title: 'Ecken hinbringen',
-    goal: 'Alle Ecken am richtigen Platz.',
+    title: 'Ecken an ihren Platz',
+    goal: 'Jede Ecke dorthin bringen, wohin ihre drei Farben gehören. Verdreht darf sie noch sein.',
     picture: 1,
-    chain: ['A', 'Ziel von A', 'Ziel der nächsten'],
-    recipe: [
-      { text: 'Erste Ecke nach', at: 1 },
-      { text: 'Zweite nach', at: 2, faces: ['D', 'L', 'B'] },
-      { text: 'Dritte nach', at: 3, faces: ['L', 'B'] },
-      { text: 'Werkzeug, dann deine Züge rückwärts.' },
+    effect: 'Es schiebt die drei Ecken auf den Plätzen 1, 2 und 3 im Kreis: 1 → 2 → 3 → 1. Alles andere am Würfel bleibt genau so.',
+    before: 'Verwürfelt.',
+    after: 'Alle Ecken am Platz, manche noch verdreht.',
+    find: [
+      'Ecke 1: irgendeine, die am falschen Platz liegt.',
+      'Ecke 2: die, die dort liegt, wo Ecke 1 hingehört.',
+      'Ecke 3: die, die dort liegt, wo Ecke 2 hingehört.',
     ],
-    tip: 'Kette schon nach zwei zu? Nimm als dritte eine andere falsche.',
+    recipe: [
+      { text: 'Ecke 1 nach', at: 1 },
+      { text: 'Ecke 2 nach', at: 2, faces: ['D', 'L', 'B'] },
+      { text: 'Ecke 3 nach', at: 3, faces: ['L', 'B'] },
+      { text: 'Werkzeug drehen, dann deine Züge rückwärts. Wiederholen, bis alle Ecken am Platz sind.' },
+    ],
+    tip: 'Gehört Ecke 2 auf den Platz von Ecke 1? Dann nimm als Ecke 3 eine andere falsche.',
     tools: [{ ...TOOLS.corners }],
-    example: { size: 3, moves: "[L': [R U R', D]]", caption: 'Ein Zug holen, Werkzeug, ein Zug zurück.', solves: true },
+    example: { size: 3, moves: "[L': [R U R', D]]", caption: 'Ecke 1 und 2 liegen schon richtig. Ecke 3 sitzt unten hinten links: L\' holt sie auf Platz 3, am Ende bringt L alles zurück.', solves: true },
     stage: 4,
   },
   {
     id: 'twists',
-    title: 'Ecken drehen',
-    goal: 'Alle Ecken richtig herum.',
+    title: 'Ecken richtig herum',
+    goal: 'Verdrehte Ecken auf der Stelle drehen, bis ihre Farben zu den Seiten passen.',
     picture: 2,
+    effect: 'Es verdreht die zwei Ecken auf den Plätzen 1 und 2, ohne sie zu verschieben. Alles andere am Würfel bleibt genau so.',
+    before: 'Ecken am Platz, manche verdreht.',
+    after: 'Alle Ecken fertig.',
     recipe: [
-      { text: 'Verdrehte Ecke nach', at: 1 },
-      { text: 'Noch eine nach', at: 2, faces: ['D', 'L', 'B'] },
-      { text: 'Werkzeug, dann zurück. Noch falsch? Nochmal.' },
+      { text: 'Eine verdrehte Ecke nach', at: 1 },
+      { text: 'Noch eine verdrehte nach', at: 2, faces: ['D', 'L', 'B'] },
+      { text: 'Werkzeug drehen, dann zurück. Erste Ecke noch verdreht? Das Ganze nochmal.' },
     ],
     tools: [{ ...TOOLS.twists }],
-    example: { size: 3, moves: "[F2: [R' D R D' R' D R D', U]]", caption: 'Zwei verdrehte Ecken.', solves: true },
+    example: { size: 3, moves: "[F2: [R' D R D' R' D R D', U]]", caption: 'Ecke 2 liegt schon auf Platz 2. Die andere verdrehte sitzt unten vorne links: F2 holt sie auf Platz 1, am Ende bringt F2 alles zurück.', solves: true },
     stage: 4,
   },
   {
     id: 'edges',
-    title: 'Kanten hinbringen',
-    goal: 'Alle Kanten am richtigen Platz.',
+    title: 'Kanten an ihren Platz',
+    goal: 'Jede Kante dorthin bringen, wohin ihre zwei Farben gehören. Falsch herum darf sie noch sein.',
     picture: 3,
-    chain: ['A', 'Ziel von A', 'Ziel der nächsten'],
-    recipe: [
-      { text: 'Erste Kante nach', at: 1 },
-      { text: 'Zweite nach', at: 2, faces: ['D', 'F', 'R', 'L'] },
-      { text: 'Dritte nach', at: 3, faces: ['F', 'R', 'L'] },
-      { text: 'Werkzeug, dann zurück.' },
+    effect: 'Es schiebt die drei Kanten auf den Plätzen 1, 2 und 3 im Kreis: 1 → 2 → 3 → 1. Alles andere am Würfel bleibt genau so.',
+    before: 'Ecken fertig.',
+    after: 'Alle Kanten am Platz, manche noch falsch herum.',
+    find: [
+      'Kante 1: irgendeine, die am falschen Platz liegt.',
+      'Kante 2: die, die dort liegt, wo Kante 1 hingehört.',
+      'Kante 3: die, die dort liegt, wo Kante 2 hingehört.',
     ],
+    recipe: [
+      { text: 'Kante 1 nach', at: 1 },
+      { text: 'Kante 2 nach', at: 2, faces: ['D', 'F', 'R', 'L'] },
+      { text: 'Kante 3 nach', at: 3, faces: ['F', 'R', 'L'] },
+      { text: 'Werkzeug drehen, dann zurück. Wiederholen, bis alle Kanten am Platz sind.' },
+    ],
+    tip: 'Gehört Kante 2 auf den Platz von Kante 1? Dann nimm als Kante 3 eine andere falsche.',
     tools: [{ ...TOOLS.edges }],
-    example: { size: 3, moves: "[R: [U R U', M]]", caption: 'Drei Kanten.', solves: true },
+    example: { size: 3, moves: "[R: [U R U', M]]", caption: 'Kante 1 und 2 liegen schon richtig. Kante 3 sitzt unten rechts: R holt sie auf Platz 3, am Ende bringt R\' alles zurück.', solves: true },
     stage: 6,
   },
   {
     id: 'flips',
-    title: 'Kanten kippen',
-    goal: 'Fertig, der Würfel ist gelöst.',
+    title: 'Kanten richtig herum',
+    goal: 'Falsch herum liegende Kanten umdrehen. Dann ist der Würfel gelöst.',
     picture: 4,
+    effect: 'Es dreht die zwei Kanten auf den Plätzen 1 und 2 um, ohne sie zu verschieben. Alles andere am Würfel bleibt genau so.',
+    before: 'Kanten am Platz, manche falsch herum.',
+    after: 'Gelöst.',
     recipe: [
-      { text: 'Gekippte Kante nach', at: 1 },
+      { text: 'Eine falsch liegende Kante nach', at: 1 },
       { text: 'Noch eine nach', at: 2, faces: ['D', 'F', 'R', 'L'] },
-      { text: 'Werkzeug, dann zurück.' },
+      { text: 'Werkzeug drehen, dann zurück.' },
     ],
     tip: 'M = die mittlere Schicht.',
     tools: [{ ...TOOLS.flips }],
-    example: { size: 3, moves: "[F2: M' U M' U M' U2 M U M U M U2]", caption: 'Zwei gekippte Kanten.', solves: true },
+    example: { size: 3, moves: "[F2: M' U M' U M' U2 M U M U M U2]", caption: 'Eine Kante liegt schon auf Platz 1. Die andere sitzt unten vorne: F2 holt sie auf Platz 2, am Ende bringt F2 alles zurück.', solves: true },
     stage: 6,
   },
   {
