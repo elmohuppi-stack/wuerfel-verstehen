@@ -1,10 +1,18 @@
 <script setup lang="ts">
+import { setTheme, theme, type Theme } from './theme'
+
 const links = [
   ['/', 'Lernpfad'],
   ['/notation', 'Notation'],
   ['/werkbank', 'Werkbank'],
   ['/labor', 'Labor'],
 ] as const
+
+const themes: [Theme, string][] = [
+  ['system', 'System'],
+  ['light', 'Hell'],
+  ['dark', 'Dunkel'],
+]
 </script>
 
 <template>
@@ -13,6 +21,17 @@ const links = [
     <nav aria-label="Bereiche">
       <RouterLink v-for="[to, label] in links" :key="to" :to="to">{{ label }}</RouterLink>
     </nav>
+    <div class="theme" role="group" aria-label="Darstellung">
+      <button
+        v-for="[value, label] in themes"
+        :key="value"
+        type="button"
+        :aria-pressed="theme === value"
+        @click="setTheme(value)"
+      >
+        {{ label }}
+      </button>
+    </div>
   </header>
   <main>
     <RouterView :key="$route.path" />
