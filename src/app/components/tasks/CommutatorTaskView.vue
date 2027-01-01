@@ -47,8 +47,8 @@ const highlight = computed(() => {
       <Hints :hints="task.hints ?? []" />
     </section>
     <section class="card main">
-      <CubeStage :cube="player.cube.value" :move="player.lastMove.value" :highlight="highlight" />
       <Playback :player="player" />
+      <CubeStage :cube="player.cube.value" :move="player.lastMove.value" :highlight="highlight" />
     </section>
   </div>
 </template>

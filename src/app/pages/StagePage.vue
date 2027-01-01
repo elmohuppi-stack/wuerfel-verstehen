@@ -20,9 +20,9 @@ const task = computed(() => stage.value?.tasks[index.value])
 <template>
   <div v-if="!stage" class="card">Diese Stufe gibt es nicht. <RouterLink to="/lernpfad">Zum Lernpfad</RouterLink></div>
   <div v-else class="stack">
-    <div>
-      <p class="muted">Stufe {{ stage.id }} von {{ STAGES.length }}</p>
+    <div class="row stage-head">
       <h1>{{ stage.title }}</h1>
+      <p class="muted">Stufe {{ stage.id }} von {{ STAGES.length }}</p>
     </div>
     <div class="row" role="tablist">
       <button type="button" :class="{ active: index === -1 }" @click="index = -1">Einführung</button>

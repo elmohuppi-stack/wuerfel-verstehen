@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/** 3D-Würfel mit Netz darunter. */
+/** 3D-Würfel, auf Wunsch mit dem Netz daneben. */
 import { onMounted, onUnmounted, ref, shallowRef, watch } from 'vue'
 import { applyMove, type Cube, type Move } from '../../engine'
 import { CubeView } from '../../view/CubeView'
@@ -13,7 +13,7 @@ const props = withDefaults(
     selected?: number | null
     net?: boolean
   }>(),
-  { move: null, highlight: null, selected: null, net: true },
+  { move: null, highlight: null, selected: null, net: false },
 )
 const emit = defineEmits<{ pick: [slot: number] }>()
 
@@ -57,10 +57,12 @@ watch(
 <template>
   <div class="stage">
     <p v-if="failed" class="feedback">Die 3D-Ansicht braucht WebGL. Das Netz unten zeigt alle Seiten.</p>
-    <div v-show="!failed" ref="host" class="stage-3d" role="img" aria-label="3D-Würfel, mit der Maus oder dem Finger drehbar" />
-    <div class="stage-tools">
-      <button type="button" @click="view?.resetCamera()">Ansicht zurücksetzen</button>
-      <label class="check"><input v-model="showNet" type="checkbox" /> Alle Seiten zeigen</label>
+    <div class="stage-view">
+      <div v-show="!failed" ref="host" class="stage-3d" role="img" aria-label="3D-Würfel, mit der Maus oder dem Finger drehbar" />
+      <div class="stage-tools">
+        <button type="button" @click="view?.resetCamera()">Ansicht zurücksetzen</button>
+        <label class="check"><input v-model="showNet" type="checkbox" /> Alle Seiten zeigen</label>
+      </div>
     </div>
     <CubeNet v-if="showNet" :cube="cube" :highlight="highlight" :selected="selected" @pick="emit('pick', $event)" />
   </div>

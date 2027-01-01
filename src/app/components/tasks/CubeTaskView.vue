@@ -139,6 +139,8 @@ function enter(list: ReturnType<typeof parseMoves>) {
     </section>
     <section class="card main">
       <CubeStage :cube="player.cube.value" :move="player.lastMove.value" :highlight="highlight" :selected="selected" />
+    </section>
+    <section class="card pad">
       <MovePad :size="size" @moves="enter" @undo="player.undo" />
     </section>
   </div>

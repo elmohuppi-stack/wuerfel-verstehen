@@ -7,8 +7,8 @@ import Playback from '../Playback.vue'
 
 /** `solves`: Start ist der Zustand, den die Züge lösen. */
 const props = withDefaults(
-  defineProps<{ size: CubeSize; moves: string; caption: string; solves?: boolean; net?: boolean }>(),
-  { solves: false, net: true },
+  defineProps<{ size: CubeSize; moves: string; caption: string; solves?: boolean }>(),
+  { solves: false },
 )
 const player = usePlayer()
 const list = parseMoves(props.size, props.moves)
@@ -24,7 +24,7 @@ const highlight = computed(() => {
 <template>
   <section class="card main">
     <p><strong class="mono">{{ moves }}</strong> {{ caption }}</p>
-    <CubeStage :cube="player.cube.value" :move="player.lastMove.value" :highlight="highlight" :net="net" />
     <Playback :player="player" />
+    <CubeStage :cube="player.cube.value" :move="player.lastMove.value" :highlight="highlight" />
   </section>
 </template>

@@ -47,7 +47,7 @@ const selected = computed(() => locatePiece(player.cube.value, source.id).id)
       <Playback :player="player" />
     </section>
     <section class="card main">
-      <CubeStage :cube="player.cube.value" :move="player.lastMove.value" :selected="selected" @pick="pick" />
+      <CubeStage :cube="player.cube.value" :move="player.lastMove.value" :selected="selected" net @pick="pick" />
     </section>
   </div>
 </template>

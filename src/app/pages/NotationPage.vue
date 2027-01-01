@@ -157,7 +157,7 @@ onUnmounted(() => window.clearTimeout(timer))
       </div>
     </section>
     <section class="card main trainer-stage">
-      <CubeStage :cube="cube" :move="move" :net="false" />
+      <CubeStage :cube="cube" :move="move" />
       <p class="muted center">Haltung: Grün zeigt nach vorne, Weiß nach oben.</p>
       <div :class="['feedback', 'center', { ok: guess !== null && right, bad: guess !== null && !right }]" aria-live="polite">
         <div class="mono huge">{{ quiz && guess === null ? '?' : current }}</div>

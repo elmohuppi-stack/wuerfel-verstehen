@@ -19,122 +19,124 @@ export const TOOLS = {
 export interface Step {
   id: string
   title: string
+  /** Ein Satz: Was ist danach erreicht? */
   goal: string
-  text: string[]
-  recipe: string[]
+  /** Wie weit der Würfel danach ist, für das kleine Würfelbild (siehe MiniCube). */
+  picture: 0 | 1 | 2 | 3 | 4
+  /** Kurze Handgriffe. `at` ist die Nummer im Diagramm, `faces` sind die dabei erlaubten Seiten. */
+  recipe: { text: string; at?: 1 | 2 | 3; faces?: Face[] }[]
+  /** Bild, wie man die betroffenen Teile findet. */
+  chain?: string[]
+  tip?: string
+  tools: { name?: string; moves: string; places?: string[] }[]
   example?: { size: CubeSize; moves: string; caption: string; solves: boolean }
-  tool?: { moves: string; effect: string }
   stage: number
+}
+
+export const PLACE_NAMES: Record<string, string> = {
+  UFR: 'oben vorne rechts',
+  UBR: 'oben hinten rechts',
+  DFR: 'unten vorne rechts',
+  DFL: 'unten vorne links',
+  UB: 'oben hinten',
+  UF: 'oben vorne',
+  DB: 'unten hinten',
+  FR: 'vorne rechts',
 }
 
 export const STEPS: Step[] = [
   {
-    id: 'start',
-    title: 'Überblick',
-    goal: 'Verstehen, wie jeder Schritt funktioniert.',
-    text: [
-      'Du löst nicht Seite für Seite, sondern Teil für Teil: zuerst die Ecken, dann die Kanten. Beim 3×3 bleiben die Mittelsteine ohnehin an ihrem Platz. Beim 2×2 entfallen die Schritte mit Kanten.',
-      'Dafür brauchst du nur vier Werkzeuge. Ein Werkzeug ist eine kurze Zugfolge, die wenige Teile an festen Plätzen bewegt und alles andere in Ruhe lässt.',
-      'Die Teile liegen aber selten genau an diesen Plätzen. Deshalb holst du sie mit ein paar Vorbereitungszügen dorthin, benutzt das Werkzeug und machst die Vorbereitung rückwärts. Geschrieben wird das [Vorbereitung: Werkzeug].',
-    ],
-    recipe: [
-      'Halte den Würfel immer gleich: Weiß oben, Grün vorne. Dann ist Rot rechts, Orange links, Blau hinten und Gelb unten, auch beim 2×2 ohne Mittelsteine.',
-      'Ein Platz heißt nach seinen Seiten: UFR ist die Ecke oben, vorne, rechts.',
-      'Der richtige Platz eines Teils ergibt sich aus seinen Farben: Die Ecke Weiß-Grün-Rot gehört nach oben, vorne, rechts.',
-      'Rückwärts heißt: letzter Zug zuerst, jeder in die Gegenrichtung. Aus L U wird U\u2019 L\u2019.',
-    ],
-    stage: 3,
-  },
-  {
     id: 'parity',
-    title: '1. Gerade machen',
-    goal: 'Dafür sorgen, dass die Werkzeuge später ausreichen.',
-    text: [
-      'Die Werkzeuge bewegen immer drei Teile oder drehen zwei. Damit allein geht es nur auf, wenn die Ecken „gerade“ vertauscht sind. Das prüfst du einmal am Anfang.',
-    ],
+    title: 'Gerade machen',
+    goal: 'Einmal prüfen, dann geht später alles auf.',
+    picture: 0,
+    chain: ['Ecke A', 'Platz von A', 'Platz von B'],
     recipe: [
-      'Nimm eine Ecke und schau, wohin sie gehört. Schau dort, welche Ecke liegt und wohin diese gehört. Weiter, bis du wieder am Anfang bist: Das ist eine Kette.',
-      'Eine Kette aus n Plätzen zählt n − 1. Eine Ecke am richtigen Platz zählt 0.',
-      'Wiederhole das, bis alle acht Ecken in einer Kette waren, und zähle zusammen.',
-      'Ist die Summe ungerade, drehe einmal U. Ist sie gerade, tust du nichts.',
+      { text: 'Folge einer Ecke zu ihrem Platz, bis die Kette sich schließt.' },
+      { text: 'Jede Kette zählt eins weniger als ihre Länge.' },
+      { text: 'Summe aller Ketten ungerade? Einmal:', faces: ['U'] },
     ],
+    tools: [],
     stage: 7,
   },
   {
     id: 'corners',
-    title: '2. Ecken an ihren Platz',
-    goal: 'Jede Ecke liegt richtig, darf aber noch verdreht sein.',
-    text: ['Das Werkzeug schickt drei Ecken der Vorderseite im Kreis: von UFR nach DFR, von DFR nach DFL, von DFL nach UFR.'],
-    tool: { moves: TOOLS.corners.moves, effect: 'UFR → DFR → DFL → UFR' },
+    title: 'Ecken hinbringen',
+    goal: 'Alle Ecken am richtigen Platz.',
+    picture: 1,
+    chain: ['A', 'Ziel von A', 'Ziel der nächsten'],
     recipe: [
-      'Suche eine falsch liegende Ecke A. Ihr Ziel ist Platz 2, dort liegt Ecke B. Das Ziel von B ist Platz 3. Gehört B dorthin, wo A liegt, nimm als Platz 3 eine andere falsche Ecke.',
-      'Hole A mit beliebigen Zügen nach UFR.',
-      'Hole die Ecke von Platz 2 nach DFR, nur mit D, L und B. So bleibt UFR liegen.',
-      'Hole die Ecke von Platz 3 nach DFL, nur mit L und B.',
-      'Führe das Werkzeug aus, dann die Vorbereitung rückwärts. Wiederhole, bis alle Ecken richtig liegen.',
+      { text: 'Erste Ecke nach', at: 1 },
+      { text: 'Zweite nach', at: 2, faces: ['D', 'L', 'B'] },
+      { text: 'Dritte nach', at: 3, faces: ['L', 'B'] },
+      { text: 'Werkzeug, dann deine Züge rückwärts.' },
     ],
-    example: { size: 3, moves: "[L': [R U R', D]]", caption: 'Ein Zug Vorbereitung, dann das Werkzeug, dann zurück.', solves: true },
+    tip: 'Kette schon nach zwei zu? Nimm als dritte eine andere falsche.',
+    tools: [{ ...TOOLS.corners }],
+    example: { size: 3, moves: "[L': [R U R', D]]", caption: 'Ein Zug holen, Werkzeug, ein Zug zurück.', solves: true },
     stage: 4,
   },
   {
     id: 'twists',
-    title: '3. Ecken richtig drehen',
-    goal: 'Alle Ecken zeigen die richtigen Farben.',
-    text: ['Das Werkzeug verdreht nur die zwei Ecken UFR und UBR, in entgegengesetzte Richtungen.'],
-    tool: { moves: TOOLS.twists.moves, effect: 'UFR und UBR verdrehen sich' },
+    title: 'Ecken drehen',
+    goal: 'Alle Ecken richtig herum.',
+    picture: 2,
     recipe: [
-      'Hole eine verdrehte Ecke A mit beliebigen Zügen nach UFR.',
-      'Hole eine zweite verdrehte Ecke B nach UBR, nur mit D, L und B.',
-      'Werkzeug, dann Vorbereitung rückwärts. Stimmt A noch nicht, wiederhole das Ganze einmal.',
-      'Weiter mit den nächsten zwei, bis keine Ecke mehr verdreht ist.',
+      { text: 'Verdrehte Ecke nach', at: 1 },
+      { text: 'Noch eine nach', at: 2, faces: ['D', 'L', 'B'] },
+      { text: 'Werkzeug, dann zurück. Noch falsch? Nochmal.' },
     ],
+    tools: [{ ...TOOLS.twists }],
     example: { size: 3, moves: "[F2: [R' D R D' R' D R D', U]]", caption: 'Zwei verdrehte Ecken.', solves: true },
     stage: 4,
   },
   {
     id: 'edges',
-    title: '4. Kanten an ihren Platz',
-    goal: 'Jede Kante liegt richtig, darf aber noch gekippt sein.',
-    text: ['Das Werkzeug schickt drei Kanten im Kreis: von UB nach DB, von DB nach FR, von FR nach UB.'],
-    tool: { moves: TOOLS.edges.moves, effect: 'UB → DB → FR → UB' },
+    title: 'Kanten hinbringen',
+    goal: 'Alle Kanten am richtigen Platz.',
+    picture: 3,
+    chain: ['A', 'Ziel von A', 'Ziel der nächsten'],
     recipe: [
-      'Suche wie bei den Ecken Kante A, ihr Ziel (Platz 2) und das Ziel der Kante, die dort liegt (Platz 3).',
-      'Hole A mit beliebigen Zügen nach UB.',
-      'Hole die Kante von Platz 2 nach DB, nur mit D, F, R und L.',
-      'Hole die Kante von Platz 3 nach FR, nur mit F, R und L.',
-      'Werkzeug, dann Vorbereitung rückwärts. Wiederhole, bis alle Kanten richtig liegen.',
+      { text: 'Erste Kante nach', at: 1 },
+      { text: 'Zweite nach', at: 2, faces: ['D', 'F', 'R', 'L'] },
+      { text: 'Dritte nach', at: 3, faces: ['F', 'R', 'L'] },
+      { text: 'Werkzeug, dann zurück.' },
     ],
+    tools: [{ ...TOOLS.edges }],
     example: { size: 3, moves: "[R: [U R U', M]]", caption: 'Drei Kanten.', solves: true },
     stage: 6,
   },
   {
     id: 'flips',
-    title: '5. Kanten richtig drehen',
-    goal: 'Der Würfel ist gelöst.',
-    text: ['Das Werkzeug kippt nur die zwei Kanten UB und UF. M ist die mittlere Schicht zwischen L und R.'],
-    tool: { moves: TOOLS.flips.moves, effect: 'UB und UF kippen' },
+    title: 'Kanten kippen',
+    goal: 'Fertig, der Würfel ist gelöst.',
+    picture: 4,
     recipe: [
-      'Hole eine gekippte Kante mit beliebigen Zügen nach UB.',
-      'Hole eine zweite gekippte Kante nach UF, nur mit D, F, R und L.',
-      'Werkzeug, dann Vorbereitung rückwärts. Wiederhole, bis alle Kanten stimmen.',
+      { text: 'Gekippte Kante nach', at: 1 },
+      { text: 'Noch eine nach', at: 2, faces: ['D', 'F', 'R', 'L'] },
+      { text: 'Werkzeug, dann zurück.' },
     ],
+    tip: 'M = die mittlere Schicht.',
+    tools: [{ ...TOOLS.flips }],
     example: { size: 3, moves: "[F2: M' U M' U M' U2 M U M U M U2]", caption: 'Zwei gekippte Kanten.', solves: true },
     stage: 6,
   },
   {
     id: 'big',
     title: '4×4 und 5×5',
-    goal: 'Dieselbe Methode mit zusätzlichen Teilen.',
-    text: [
-      'Ecken löst du genau wie oben. Neu sind die Flügelkanten und die beweglichen Zentren. Auch dafür gilt [Vorbereitung: Werkzeug].',
-      'Flügel: [R U R\u2019, 2D]. X-Zentren: [R, [2U: 2R]]. Plus-Zentren beim 5×5: [R, [2U: 3R]]. Die Mittelkanten des 5×5 gehen wie beim 3×3.',
-    ],
+    goal: 'Dieselbe Idee, mehr Teile.',
+    picture: 4,
     recipe: [
-      'Reihenfolge: gerade machen, Ecken, Mittelkanten (nur 5×5), Flügel, Zentren.',
-      'Sind die Flügel ungerade, hilft eine innere Drehung wie 2R.',
-      'Die genauen Plätze jedes Werkzeugs siehst du in der Werkbank, geübt wird in den Stufen 8 und 9.',
+      { text: 'Ecken, beim 5×5 auch die Mittelkanten, wie oben.' },
+      { text: 'Dann Flügel, zuletzt Zentren.' },
+      { text: 'Flügel ungerade? Einmal 2R.' },
     ],
-    example: { size: 4, moves: "[R U R', 2D]", caption: 'Das Flügel-Werkzeug: drei Flügel, sonst nichts.', solves: false },
+    tools: [
+      { name: 'Flügel', moves: "[R U R', 2D]" },
+      { name: 'X-Zentren', moves: '[R, [2U: 2R]]' },
+      { name: 'Plus-Zentren (5×5)', moves: '[R, [2U: 3R]]' },
+    ],
+    example: { size: 4, moves: "[R U R', 2D]", caption: 'Drei Flügel, sonst nichts.', solves: false },
     stage: 8,
   },
 ]

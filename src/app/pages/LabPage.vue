@@ -59,7 +59,7 @@ function mix() {
     <Explainer id="labor" title="Was mache ich hier?">
       <p>
         Das Labor ist dein freier Übungswürfel. Es gibt keine Aufgabe und nichts kann kaputtgehen. Du drehst mit den
-        Knöpfen unter dem Würfel, mit den Tasten R L U D F B oder indem du eine Zugfolge eintippst.
+        Knöpfen neben dem Würfel, mit den Tasten R L U D F B oder indem du eine Zugfolge eintippst.
       </p>
       <p><strong>Dafür ist es gut:</strong></p>
       <ol>
@@ -93,6 +93,8 @@ function mix() {
     </section>
     <section class="card main">
       <CubeStage :cube="player.cube.value" :move="player.lastMove.value" :highlight="highlight" :selected="selected" @pick="pick" />
+    </section>
+    <section class="card pad">
       <MovePad :size="size" @moves="player.push" @undo="player.undo" />
     </section>
   </div>
