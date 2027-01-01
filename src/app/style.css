@@ -78,3 +78,5 @@ input.grow { width: auto; }
   .movepad .movepad-keys { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 560px) { .top nav a { padding: 8px 9px; font-size: 14px; } }
+.bottom { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; padding: 20px; font-size: 13px; }
+.bottom a { color: var(--muted); }

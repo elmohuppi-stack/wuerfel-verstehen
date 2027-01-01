@@ -17,4 +17,9 @@ const links = [
   <main>
     <RouterView :key="$route.path" />
   </main>
+  <footer class="bottom">
+    <a href="https://games.elmarhepp.de/">Alle Spiele</a>
+    <a href="https://elmarhepp.de/impressum">Impressum</a>
+    <a href="https://elmarhepp.de/datenschutz">Datenschutz</a>
+  </footer>
 </template>

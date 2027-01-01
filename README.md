@@ -36,3 +36,7 @@ npm run build
 | `src/view` | Darstellung mit Three.js |
 | `src/app` | Vue-Oberfläche und Lektionen |
 | `tests` | Tests für Engine und Lösbarkeit aller Aufgaben |
+
+## Betrieb
+
+Live unter <https://games.elmarhepp.de/games/wuerfel-verstehen/>. Jeder Push auf `main` rollt automatisch aus; Tests laufen dabei nicht, also vorher `npm test`.
